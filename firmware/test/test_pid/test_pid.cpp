@@ -22,10 +22,19 @@ void test_on_line() {
   TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.0f, output);
 }
 
+void test_d_eases_off() {  // checks that D softens the turn
+    PID pid(2.0f, 0.1f);  // kp = 2, kd = 0.1
+    pid.update(0.0f, 4.0f, 0.1f);  // first look: 4 right
+    float output = pid.update(0.0f, 3.0f, 0.1f);  // second look: 3 right
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, -5.0f, output);  // expect -5
+}  // end of test
+
 int main() {  // the program starts here
   UNITY_BEGIN();  // start the test run
   RUN_TEST(test_right_of_line); 
   RUN_TEST(test_left_of_line);
   RUN_TEST(test_on_line);
+  RUN_TEST(test_d_eases_off);
   return UNITY_END();  // print the results and report pass or fail
 }  // end 
+
