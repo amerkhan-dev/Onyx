@@ -2,7 +2,7 @@
 
 The code that will run on the robot. So far:
 
-- `lib/pid/`: a P controller, tested on a laptop.
+- `lib/pid/`: a PD controller, tested on a laptop.
 - `src/main.cpp`: a board test that prints an "alive" message once a second.
 
 `platformio.ini` still targets an ESP32 from an earlier plan. It hasn't been

@@ -11,11 +11,12 @@ laptop. The robot is on backorder, so nothing has run on hardware yet.
 
 | Piece | State | Where |
 | --- | --- | --- |
-| P controller (the "P" in PID) | Written, 3 unit tests pass on a laptop | [`firmware/lib/pid/`](firmware/lib/pid) |
+| PD controller (the "P" and "D" in PID) | Written, 4 unit tests pass on a laptop | [`firmware/lib/pid/`](firmware/lib/pid) |
 
 The tests check that the controller steers back when the robot is right of the
-line, steers back the other way when it is left of the line, and does nothing
-when it is on the line. They are in
+line, steers back the other way when it is left of the line, does nothing when
+it is on the line, and eases off the turn as the robot closes in on the line.
+They are in
 [`test_pid.cpp`](firmware/test/test_pid/test_pid.cpp), and GitHub runs them on
 every push.
 
@@ -23,11 +24,18 @@ every push.
 
 ```
 error  = target - measurement
-output = Kp × error
+P      = Kp × error
+D      = Kd × (error - previous error) / dt
+output = P + D
 ```
 
-The further the robot is from the line, the harder it turns back. `Kp` is the
-gain: it sets how strongly the robot reacts to the same error.
+- **P** turns harder the further the robot is from the line.
+- **D** looks at how fast the error is changing. As the robot closes in on the
+  line, D pushes against P, so the turn softens. This is meant to reduce
+  overshoot. On the first update there is no previous error, so D is zero.
+
+`Kp` and `Kd` are the gains: they set how strongly each part acts. `dt` is the
+time since the last update, in seconds.
 
 ### Run the tests
 
@@ -44,7 +52,7 @@ Everything below is planned, not built.
 
 **Before the robot arrives**
 
-- [ ] Finish the PID controller: add D, then I
+- [ ] Finish the PID controller: add I
 - [ ] Line position: turn five line-sensor readings into one "how far off the line" number
 - [ ] Python simulator of the robot following a line
 - [ ] Weak-motor test: weaken one motor mid-run and compare PID with an adaptive controller, with plots
@@ -82,7 +90,7 @@ itself if the laptop disconnects.
 
 | Folder | What it's for | Now |
 | --- | --- | --- |
-| [`firmware/`](firmware) | Robot code (C++, PlatformIO) | P controller and tests. The board settings and test program are still for an ESP32, from an earlier plan. |
+| [`firmware/`](firmware) | Robot code (C++, PlatformIO) | PD controller and tests. The board settings and test program are still for an ESP32, from an earlier plan. |
 | [`ros2_ws/`](ros2_ws) | Laptop code (Python, ROS 2) | Empty package |
 | [`tools/`](tools) | Logging and plotting scripts | Empty |
 | [`ml/`](ml) | Failure prediction | Empty |
