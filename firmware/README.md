@@ -1,18 +1,19 @@
-# Firmware (ESP32, C++)
+# Firmware (C++)
 
-Real-time code: motors, encoders, PID, obstacle stop, watchdog.
-Right now it only prints an "alive" message once a second.
+The code that will run on the robot. So far:
+
+- `lib/pid/`: a P controller, tested on a laptop.
+- `src/main.cpp`: a board test that prints an "alive" message once a second.
+
+`platformio.ini` still targets an ESP32 from an earlier plan. It hasn't been
+switched to the Pololu 3pi+ 2040 yet, so `pio run` does not build for the robot.
 
 Install [PlatformIO](https://platformio.org/install), then from this folder:
 
 ```sh
-pio run                 # build
-pio run -t upload       # flash the board
-pio device monitor      # see the serial output
 pio test -e native      # unit tests, no board needed
+pio run                 # build the board test (ESP32 only for now)
 ```
-
-Plug into the board's port labelled **UART**.
 
 Put logic with no hardware calls (such as PID math) in `lib/<name>/`, so the
 unit tests can run it on a laptop. Code that touches pins goes in `src/`.
