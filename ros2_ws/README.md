@@ -1,6 +1,6 @@
-# ROS 2 workspace (Raspberry Pi, Python)
+# ROS 2 workspace (laptop, Python)
 
-High-level code: mission, state machine, station detection, odometry, logging.
+Planned: ROS 2 nodes that run on the laptop and talk to the robot over USB.
 `robot_brain` is an empty package for now, with no nodes yet.
 
 Needs ROS 2 Lyrical on Ubuntu 26.04. From this folder:
