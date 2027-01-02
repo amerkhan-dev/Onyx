@@ -4,20 +4,19 @@ A small warehouse-style robot that will follow taped floor lanes, drive to
 stations, and detect and recover from its own failures. Built over winter break
 2026–27.
 
-**Status: early.** The steering controller (PID) is written, and its P and D
-parts are tested on a laptop. The robot is on backorder, so nothing has run on hardware yet.
+**Status: early.** The steering controller (PID) is written and tested on a
+laptop. The robot is on backorder, so nothing has run on hardware yet.
 
 ## What works today
 
 | Piece | State | Where |
 | --- | --- | --- |
-| PID controller: P and D | Written, 5 unit tests pass on a laptop | [`firmware/lib/pid/`](firmware/lib/pid) |
-| PID controller: I | Written, no test of its own yet | [`firmware/lib/pid/`](firmware/lib/pid) |
+| PID controller | P, I and D written, 6 unit tests pass on a laptop | [`firmware/lib/pid/`](firmware/lib/pid) |
 
 The tests check that the controller steers back when the robot is right of the
 line, steers back the other way when it is left of the line, does nothing when
-it is on the line, eases off the turn as the robot closes in on the line, and
-skips D when no time has passed. They are in
+it is on the line, eases off the turn as the robot closes in on the line,
+skips D when no time has passed, and builds up I while an error stays. They are in
 [`test_pid.cpp`](firmware/test/test_pid/test_pid.cpp), and GitHub runs them on
 every push.
 
@@ -57,7 +56,7 @@ Everything below is planned, not built.
 
 **Before the robot arrives**
 
-- [ ] Finish the PID controller: test I, and limit how far its total can build up
+- [ ] Finish the PID controller: limit how far the I total can build up
 - [ ] Line position: turn five line-sensor readings into one "how far off the line" number
 - [ ] Python simulator of the robot following a line
 - [ ] Weak-motor test: weaken one motor mid-run and compare PID with an adaptive controller, with plots
