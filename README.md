@@ -4,8 +4,8 @@ A small warehouse-style robot that will follow taped floor lanes, drive to
 stations, and detect and recover from its own failures. Built over winter break
 2026–27.
 
-**Status: early.** The first piece of the controller is written and tested on a
-laptop. The robot is on backorder, so nothing has run on hardware yet.
+**Status: early.** The steering controller (PID) is written, and its P and D
+parts are tested on a laptop. The robot is on backorder, so nothing has run on hardware yet.
 
 ## What works today
 
@@ -35,7 +35,6 @@ output = P + I + D
 - **D** looks at how fast the error is changing. As the robot closes in on the
   line, D pushes against P, so the turn softens. This is meant to reduce
   overshoot. On the first update there is no previous error, so D is zero.
-
 - **I** adds up the error over time, so a small error that never goes away builds
   into a stronger correction. The total has no limit yet, so a long error could
   make it grow too large.
